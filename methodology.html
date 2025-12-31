@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Methodology & Protocols | NIBARC</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        // "Greenery" Theme Palette
+                        science: {
+                            900: '#022c22', // Deep Forest Green
+                            800: '#064e3b', // Dark Emerald
+                            700: '#047857',
+                            600: '#059669',
+                            500: '#10b981', // Primary Emerald
+                            400: '#34d399',
+                        },
+                        bio: {
+                            600: '#65a30d',
+                            500: '#84cc16', // Fresh Lime
+                            400: '#a3e635',
+                            50: '#f7fee7', // Very light lime
+                        }
+                    },
+                    backgroundImage: {
+                        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS -->
+    <style>
+        body {
+            background-color: #f0fdf4;
+            overflow-x: hidden;
+            cursor: none;
+        }
+
+        /* Custom Cursor */
+        .cursor-dot,
+        .cursor-outline {
+            position: fixed;
+            top: 0;
+            left: 0;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            z-index: 9999;
+            pointer-events: none;
+        }
+
+        .cursor-dot {
+            width: 8px;
+            height: 8px;
+            background-color: #10b981;
+        }
+
+        .cursor-outline {
+            width: 40px;
+            height: 40px;
+            border: 1px solid rgba(16, 185, 129, 0.5);
+            transition: width 0.2s, height 0.2s, background-color 0.2s;
+        }
+
+        /* Hide Cursor on Touch Devices */
+        @media (hover: none) and (pointer: coarse) {
+            .cursor-dot, .cursor-outline {
+                display: none;
+            }
+            body {
+                cursor: auto;
+            }
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #022c22;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #064e3b;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #10b981;
+        }
+
+        /* Glassmorphism */
+        .glass {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(16, 185, 129, 0.1);
+        }
+        
+        /* Preloader */
+        #loader {
+            position: fixed;
+            inset: 0;
+            background: #022c22;
+            z-index: 10000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Step Connector Line */
+        .step-connector {
+            position: absolute;
+            left: 2rem;
+            top: 3rem;
+            bottom: -3rem;
+            width: 2px;
+            background: #e2e8f0;
+            z-index: 0;
+        }
+        .step-item:last-child .step-connector {
+            display: none;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased">
+
+    <!-- Custom Cursor -->
+    <div class="cursor-dot hidden md:block"></div>
+    <div class="cursor-outline hidden md:block"></div>
+
+    <!-- Preloader -->
+    <div id="loader">
+        <div class="text-white font-display text-4xl font-bold tracking-widest animate-pulse flex items-center gap-2">
+            <svg class="w-10 h-10 text-bio-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.384-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path></svg>
+            METHODOLOGY
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 transition-all duration-300 top-0" id="navbar">
+        <div class="glass w-full">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between items-center h-20">
+                    <!-- Logo -->
+                    <a href="index.html" class="flex-shrink-0 flex items-center gap-2 cursor-pointer hover-trigger">
+                        <div class="w-8 h-8 rounded bg-gradient-to-br from-science-600 to-bio-500 flex items-center justify-center text-white font-bold shadow-lg shadow-science-500/30">N</div>
+                        <span class="font-display font-bold text-xl tracking-tight text-science-900">NIBARC<span class="text-bio-500">.</span></span>
+                    </a>
+
+                    <!-- Desktop Menu (Hidden on mobile/tablet, Visible on LG screens) -->
+                    <div class="hidden lg:flex space-x-6 items-center">
+                        <a href="index.html" class="text-sm font-medium text-slate-600 hover:text-science-600 transition-colors hover-trigger">Home</a>
+                        <a href="about.html" class="text-sm font-medium text-slate-600 hover:text-science-600 transition-colors hover-trigger">About</a>
+                        <a href="case-study.html" class="text-sm font-medium text-slate-600 hover:text-science-600 transition-colors hover-trigger">Case Study</a>
+                        <a href="methodology.html" class="text-sm font-medium text-science-700 hover:text-science-600 transition-colors hover-trigger">Methodology</a>
+                        <a href="mission.html" class="text-sm font-medium text-slate-600 hover:text-science-600 transition-colors hover-trigger">Mission</a>
+                        <a href="projects.html" class="text-sm font-medium text-slate-600 hover:text-science-600 transition-colors hover-trigger">Projects</a>
+                        <a href="research.html" class="text-sm font-medium text-slate-600 hover:text-science-600 transition-colors hover-trigger">Research</a>
+                        <a href="team.html" class="text-sm font-medium text-slate-600 hover:text-science-600 transition-colors hover-trigger">Team</a>
+                        <a href="contact.html" class="px-5 py-2.5 rounded-full bg-science-900 text-white text-sm font-medium hover:bg-science-800 transition-all duration-300 shadow-lg hover:shadow-science-500/25 hover-trigger">Contact</a>
+                    </div>
+
+                    <!-- Mobile menu button (Visible on mobile/tablet) -->
+                    <div class="lg:hidden flex items-center">
+                        <button id="mobile-menu-btn" class="text-slate-600 hover:text-science-900 focus:outline-none p-2">
+                            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Mobile Menu Dropdown -->
+            <div id="mobile-menu" class="hidden lg:hidden bg-white/95 backdrop-blur-lg border-t border-slate-100 absolute top-20 left-0 w-full shadow-lg h-screen overflow-y-auto">
+                <div class="px-6 pt-8 pb-32 space-y-6 flex flex-col items-center">
+                    <a href="index.html" class="mobile-link block text-xl font-medium text-slate-700 hover:text-science-600">Home</a>
+                    <a href="about.html" class="mobile-link block text-xl font-medium text-slate-700 hover:text-science-600">About</a>
+                    <a href="case-study.html" class="mobile-link block text-xl font-medium text-slate-700 hover:text-science-600">Case Study</a>
+                    <a href="methodology.html" class="mobile-link block text-xl font-medium text-science-700 hover:text-science-600">Methodology</a>
+                    <a href="mission.html" class="mobile-link block text-xl font-medium text-slate-700 hover:text-science-600">Mission</a>
+                    <a href="projects.html" class="mobile-link block text-xl font-medium text-slate-700 hover:text-science-600">Projects</a>
+                    <a href="research.html" class="mobile-link block text-xl font-medium text-slate-700 hover:text-science-600">Research</a>
+                    <a href="team.html" class="mobile-link block text-xl font-medium text-slate-700 hover:text-science-600">Team</a>
+                    <a href="contact.html" class="mobile-link block w-full max-w-xs px-6 py-4 text-center rounded-full bg-science-900 text-white text-xl font-medium hover:bg-science-800 shadow-xl mt-4">Contact Us</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative h-[60vh] flex items-center justify-center overflow-hidden bg-science-900 pt-20">
+        <!-- Abstract Background -->
+        <div class="absolute inset-0 z-0 opacity-20">
+            <div class="absolute top-1/4 right-1/3 w-96 h-96 bg-bio-500 rounded-full mix-blend-overlay filter blur-[100px] animate-blob"></div>
+            <div class="absolute bottom-1/4 left-1/3 w-96 h-96 bg-science-500 rounded-full mix-blend-overlay filter blur-[100px] animate-blob animation-delay-2000"></div>
+            <div class="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20"></div>
+        </div>
+
+        <div class="relative z-10 max-w-5xl mx-auto px-4 text-center">
+            <div class="inline-block px-4 py-1.5 rounded-full border border-science-700 bg-science-800/50 backdrop-blur-sm text-bio-400 text-xs font-semibold tracking-wider uppercase mb-6 page-element">
+                Standard Operating Procedures
+            </div>
+            <h1 class="text-5xl md:text-7xl font-display font-bold text-white mb-6 leading-tight page-element">
+                Rigorous Science,<br>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-bio-400 to-green-300">Ethical Practice.</span>
+            </h1>
+            <p class="text-lg md:text-xl text-slate-300 font-light page-element leading-relaxed max-w-3xl mx-auto">
+                Our research framework ensures that every finding is reproducible, every sample is ethically sourced, and every innovation is sustainable.
+            </p>
+        </div>
+    </section>
+
+    <!-- The Workflow -->
+    <section id="workflow" class="py-24 bg-white relative">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 section-header">
+                <h2 class="text-science-600 font-semibold tracking-wide uppercase text-sm mb-3">The Process</h2>
+                <h3 class="text-4xl font-display font-bold text-science-900">Scientific Workflow</h3>
+            </div>
+
+            <div class="relative space-y-12">
+                <!-- Step 1 -->
+                <div class="step-item relative flex gap-8 group">
+                    <div class="step-connector"></div>
+                    <div class="relative z-10 flex-shrink-0 w-16 h-16 rounded-full bg-science-50 border-2 border-science-100 flex items-center justify-center text-xl font-bold text-science-600 group-hover:bg-science-600 group-hover:text-white transition-colors duration-300 shadow-sm">
+                        01
+                    </div>
+                    <div class="flex-1 pt-2 pb-8">
+                        <h4 class="text-2xl font-bold text-science-900 mb-3">Field Exploration & Ethnobotany</h4>
+                        <p class="text-slate-600 leading-relaxed mb-4">
+                            We begin by consulting with local healers and communities to identify flora with potential medicinal value. Samples are collected following strict <span class="font-semibold text-science-700">Nagoya Protocol</span> guidelines, ensuring benefit-sharing and sustainable harvesting practices.
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-slate-100 text-slate-500 text-xs rounded-full font-medium">GPS Mapping</span>
+                            <span class="px-3 py-1 bg-slate-100 text-slate-500 text-xs rounded-full font-medium">Herbarium Voucher</span>
+                            <span class="px-3 py-1 bg-slate-100 text-slate-500 text-xs rounded-full font-medium">Community Consent</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="step-item relative flex gap-8 group">
+                    <div class="step-connector"></div>
+                    <div class="relative z-10 flex-shrink-0 w-16 h-16 rounded-full bg-bio-50 border-2 border-bio-100 flex items-center justify-center text-xl font-bold text-bio-600 group-hover:bg-bio-600 group-hover:text-white transition-colors duration-300 shadow-sm">
+                        02
+                    </div>
+                    <div class="flex-1 pt-2 pb-8">
+                        <h4 class="text-2xl font-bold text-science-900 mb-3">Phytochemical Screening & Extraction</h4>
+                        <p class="text-slate-600 leading-relaxed mb-4">
+                            Samples undergo drying and grinding before extraction using various solvents. We utilize Green Chemistry principles, preferring supercritical CO2 and ethanol over harsh chemicals like benzene to ensure safety and purity.
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-slate-100 text-slate-500 text-xs rounded-full font-medium">Soxhlet Extraction</span>
+                            <span class="px-3 py-1 bg-slate-100 text-slate-500 text-xs rounded-full font-medium">Rotary Evaporation</span>
+                            <span class="px-3 py-1 bg-slate-100 text-slate-500 text-xs rounded-full font-medium">TLC Profiling</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="step-item relative flex gap-8 group">
+                    <div class="step-connector"></div>
+                    <div class="relative z-10 flex-shrink-0 w-16 h-16 rounded-full bg-science-50 border-2 border-science-100 flex items-center justify-center text-xl font-bold text-science-600 group-hover:bg-science-600 group-hover:text-white transition-colors duration-300 shadow-sm">
+                        03
+                    </div>
+                    <div class="flex-1 pt-2 pb-8">
+                        <h4 class="text-2xl font-bold text-science-900 mb-3">Molecular Analysis & Bioassay</h4>
+                        <p class="text-slate-600 leading-relaxed mb-4">
+                            Extracts are subjected to rigorous testing. We use HPLC/GC-MS for compound identification and PCR for genetic barcoding. Biological activity is tested against specific bacterial strains and cancer cell lines in our sterile BSL-2 labs.
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-slate-100 text-slate-500 text-xs rounded-full font-medium">Cytotoxicity Assay</span>
+                            <span class="px-3 py-1 bg-slate-100 text-slate-500 text-xs rounded-full font-medium">MIC Determination</span>
+                            <span class="px-3 py-1 bg-slate-100 text-slate-500 text-xs rounded-full font-medium">Genomic Sequencing</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="step-item relative flex gap-8 group">
+                    <div class="step-connector"></div>
+                    <div class="relative z-10 flex-shrink-0 w-16 h-16 rounded-full bg-bio-50 border-2 border-bio-100 flex items-center justify-center text-xl font-bold text-bio-600 group-hover:bg-bio-600 group-hover:text-white transition-colors duration-300 shadow-sm">
+                        04
+                    </div>
+                    <div class="flex-1 pt-2 pb-8">
+                        <h4 class="text-2xl font-bold text-science-900 mb-3">Data Interpretation & Validation</h4>
+                        <p class="text-slate-600 leading-relaxed mb-4">
+                            Raw data is analyzed using bioinformatics software (BLAST, ChemDraw). Results are validated through triplicate experiments and statistical analysis (ANOVA) before being prepared for peer-reviewed publication or patent filing.
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-slate-100 text-slate-500 text-xs rounded-full font-medium">Statistical Analysis</span>
+                            <span class="px-3 py-1 bg-slate-100 text-slate-500 text-xs rounded-full font-medium">Peer Review</span>
+                            <span class="px-3 py-1 bg-slate-100 text-slate-500 text-xs rounded-full font-medium">Patent Filing</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ethics & Quality -->
+    <section id="ethics" class="py-24 bg-bio-50 relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-1/3 h-full bg-green-100 skew-x-12 transform translate-x-20 opacity-50"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16 section-header">
+                <h2 class="text-science-600 font-semibold tracking-wide uppercase text-sm mb-3">Standards</h2>
+                <h3 class="text-4xl font-display font-bold text-science-900">Ethics & Quality Assurance</h3>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Card 1 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 hover:shadow-lg transition-all qa-card">
+                    <div class="w-12 h-12 bg-science-100 rounded-lg flex items-center justify-center text-science-600 mb-6">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+                    </div>
+                    <h4 class="text-xl font-bold text-science-900 mb-3">Quality Control (QC)</h4>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        All instruments are calibrated weekly. We maintain strict SOPs for every procedure. Reagents are sourced from certified suppliers (Sigma-Aldrich, Merck) to ensure experimental validity.
+                    </p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 hover:shadow-lg transition-all qa-card">
+                    <div class="w-12 h-12 bg-bio-100 rounded-lg flex items-center justify-center text-bio-600 mb-6">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    </div>
+                    <h4 class="text-xl font-bold text-science-900 mb-3">Environmental Ethics</h4>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        We adhere to a "Leave No Trace" policy during field expeditions. We prioritize non-destructive sampling methods (e.g., collecting leaves instead of uprooting whole plants) whenever possible.
+                    </p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 hover:shadow-lg transition-all qa-card">
+                    <div class="w-12 h-12 bg-science-100 rounded-lg flex items-center justify-center text-science-600 mb-6">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                    </div>
+                    <h4 class="text-xl font-bold text-science-900 mb-3">Community Protocol</h4>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        We respect indigenous intellectual property. Any commercial outcome derived from traditional knowledge involves benefit-sharing agreements with the local communities of origin.
+                    </p>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 hover:shadow-lg transition-all qa-card">
+                    <div class="w-12 h-12 bg-bio-100 rounded-lg flex items-center justify-center text-bio-600 mb-6">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.384-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path></svg>
+                    </div>
+                    <h4 class="text-xl font-bold text-science-900 mb-3">Lab Safety (BSL-2)</h4>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Our microbiology unit operates under Biosafety Level 2 standards. Proper waste segregation and autoclaving protocols are strictly enforced to prevent bio-hazard contamination.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-100 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center">
+            <div class="mb-4 md:mb-0">
+                <span class="font-display font-bold text-xl tracking-tight text-science-900">NIBARC<span class="text-bio-500">.</span></span>
+                <p class="text-slate-500 text-sm mt-1">© 2025 National Institute of Biomedical & Applied Research</p>
+            </div>
+            <div class="flex space-x-6">
+                <a href="#" class="text-slate-400 hover:text-science-500 transition-colors hover-trigger">Privacy Policy</a>
+                <a href="#" class="text-slate-400 hover:text-science-500 transition-colors hover-trigger">Terms of Service</a>
+                <a href="#" class="text-slate-400 hover:text-science-500 transition-colors hover-trigger">Twitter</a>
+                <a href="#" class="text-slate-400 hover:text-science-500 transition-colors hover-trigger">Facebook</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+        let isMenuOpen = false;
+
+        if (mobileMenuBtn && mobileMenu) {
+            mobileMenuBtn.addEventListener('click', () => {
+                isMenuOpen = !isMenuOpen;
+                
+                if (isMenuOpen) {
+                    // Open Menu
+                    mobileMenu.classList.remove('hidden');
+                    document.body.style.overflow = 'hidden'; // Lock scroll
+                    
+                    // Reset positions for animation
+                    gsap.set(mobileMenu, { opacity: 0, y: -20 });
+                    gsap.set(mobileLinks, { opacity: 0, y: -10 });
+
+                    // Animate In
+                    gsap.to(mobileMenu, { 
+                        opacity: 1, 
+                        y: 0, 
+                        duration: 0.4, 
+                        ease: "power3.out" 
+                    });
+                    
+                    gsap.to(mobileLinks, { 
+                        opacity: 1, 
+                        y: 0, 
+                        duration: 0.4, 
+                        stagger: 0.05, 
+                        delay: 0.1, 
+                        ease: "power2.out" 
+                    });
+                } else {
+                    // Close Menu with Animation
+                    closeMobileMenu();
+                }
+            });
+
+            // Close menu when a link is clicked
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    isMenuOpen = false;
+                    closeMobileMenu();
+                });
+            });
+        }
+
+        function closeMobileMenu() {
+            // Animate Out
+            gsap.to(mobileMenu, { 
+                opacity: 0, 
+                y: -20, 
+                duration: 0.3, 
+                ease: "power3.in",
+                onComplete: () => {
+                    mobileMenu.classList.add('hidden');
+                    document.body.style.overflow = ''; // Unlock scroll
+                }
+            });
+        }
+
+        // Preloader
+        window.addEventListener('load', () => {
+            const tl = gsap.timeline();
+            tl.to("#loader div", { opacity: 0, duration: 0.5, delay: 0.5 })
+              .to("#loader", { yPercent: -100, duration: 1, ease: "power4.inOut" })
+              .from(".page-element", { y: 30, opacity: 0, duration: 0.8, stagger: 0.1, ease: "power2.out" }, "-=0.5");
+        });
+
+        // Navbar Scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('shadow-md');
+                nav.querySelector('.glass').classList.add('bg-white/90');
+                nav.querySelector('.glass').classList.remove('bg-white/70');
+            } else {
+                nav.classList.remove('shadow-md');
+                nav.querySelector('.glass').classList.remove('bg-white/90');
+                nav.querySelector('.glass').classList.add('bg-white/70');
+            }
+        });
+
+        // Step Animations
+        gsap.utils.toArray('.step-item').forEach((step, i) => {
+            gsap.fromTo(step,
+                { opacity: 0, x: -30 },
+                {
+                    opacity: 1, x: 0, duration: 0.8, ease: "power3.out",
+                    scrollTrigger: { trigger: step, start: "top 80%" }
+                }
+            );
+        });
+
+        // QA Cards Stagger
+        gsap.fromTo(".qa-card", 
+            { y: 50, opacity: 0 },
+            {
+                y: 0, opacity: 1, duration: 0.8, stagger: 0.2, ease: "power2.out",
+                scrollTrigger: { trigger: "#ethics", start: "top 75%" }
+            }
+        );
+
+        // Custom Cursor
+        const cursorDot = document.querySelector('.cursor-dot');
+        const cursorOutline = document.querySelector('.cursor-outline');
+
+        if (matchMedia('(pointer:fine)').matches) {
+            window.addEventListener('mousemove', (e) => {
+                cursorDot.style.left = `${e.clientX}px`;
+                cursorDot.style.top = `${e.clientY}px`;
+                cursorOutline.animate({ left: `${e.clientX}px`, top: `${e.clientY}px` }, { duration: 500, fill: "forwards" });
+            });
+
+            document.querySelectorAll('.hover-trigger, a, button').forEach(trigger => {
+                trigger.addEventListener('mouseenter', () => {
+                    cursorOutline.style.width = '60px';
+                    cursorOutline.style.height = '60px';
+                    cursorOutline.style.backgroundColor = 'rgba(16, 185, 129, 0.1)';
+                    cursorDot.style.transform = 'translate(-50%, -50%) scale(1.5)';
+                });
+                trigger.addEventListener('mouseleave', () => {
+                    cursorOutline.style.width = '40px';
+                    cursorOutline.style.height = '40px';
+                    cursorOutline.style.backgroundColor = 'transparent';
+                    cursorDot.style.transform = 'translate(-50%, -50%) scale(1)';
+                });
+            });
+        } else {
+            cursorDot.style.display = 'none';
+            cursorOutline.style.display = 'none';
+        }
+    </script>
+</body>
+</html>

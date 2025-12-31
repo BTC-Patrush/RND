@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project: Rhododendron Barcoding | NIBARC</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        // "Greenery" Theme Palette
+                        science: {
+                            900: '#022c22', // Deep Forest Green
+                            800: '#064e3b', // Dark Emerald
+                            700: '#047857',
+                            600: '#059669',
+                            500: '#10b981', // Primary Emerald
+                            400: '#34d399',
+                        },
+                        bio: {
+                            600: '#65a30d',
+                            500: '#84cc16', // Fresh Lime
+                            400: '#a3e635',
+                            50: '#f7fee7', // Very light lime
+                        }
+                    },
+                    backgroundImage: {
+                        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS -->
+    <style>
+        body {
+            background-color: #f0fdf4;
+            overflow-x: hidden;
+            cursor: none;
+        }
+
+        /* Custom Cursor */
+        .cursor-dot,
+        .cursor-outline {
+            position: fixed;
+            top: 0;
+            left: 0;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            z-index: 9999;
+            pointer-events: none;
+        }
+
+        .cursor-dot {
+            width: 8px;
+            height: 8px;
+            background-color: #10b981;
+        }
+
+        .cursor-outline {
+            width: 40px;
+            height: 40px;
+            border: 1px solid rgba(16, 185, 129, 0.5);
+            transition: width 0.2s, height 0.2s, background-color 0.2s;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #022c22;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #064e3b;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #10b981;
+        }
+
+        /* Glassmorphism */
+        .glass {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(16, 185, 129, 0.1);
+        }
+        
+        /* Preloader */
+        #loader {
+            position: fixed;
+            inset: 0;
+            background: #022c22;
+            z-index: 10000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased">
+
+    <!-- Custom Cursor -->
+    <div class="cursor-dot hidden md:block"></div>
+    <div class="cursor-outline hidden md:block"></div>
+
+    <!-- Preloader -->
+    <div id="loader">
+        <div class="text-white font-display text-4xl font-bold tracking-widest animate-pulse flex items-center gap-2">
+            <svg class="w-10 h-10 text-bio-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+            PROJECT DETAIL
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 transition-all duration-300 top-0" id="navbar">
+        <div class="glass w-full">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between items-center h-20">
+                    <!-- Logo -->
+                    <a href="index.html" class="flex-shrink-0 flex items-center gap-2 cursor-pointer hover-trigger">
+                        <div class="w-8 h-8 rounded bg-gradient-to-br from-science-600 to-bio-500 flex items-center justify-center text-white font-bold shadow-lg shadow-science-500/30">N</div>
+                        <span class="font-display font-bold text-xl tracking-tight text-science-900">NIBARC<span class="text-bio-500">.</span></span>
+                    </a>
+
+                    <!-- Desktop Menu -->
+                    <div class="hidden md:flex space-x-8 items-center">
+                        <a href="index.html" class="text-sm font-medium text-slate-600 hover:text-science-600 transition-colors hover-trigger">Home</a>
+                        <a href="projects.html" class="text-sm font-medium text-science-700 hover:text-science-600 transition-colors hover-trigger">All Projects</a>
+                        <a href="#overview" class="text-sm font-medium text-slate-600 hover:text-science-600 transition-colors hover-trigger">Overview</a>
+                        <a href="#impact" class="text-sm font-medium text-slate-600 hover:text-science-600 transition-colors hover-trigger">Impact</a>
+                        <a href="#gallery" class="text-sm font-medium text-slate-600 hover:text-science-600 transition-colors hover-trigger">Gallery</a>
+                        <a href="index.html#contact" class="px-5 py-2.5 rounded-full bg-science-900 text-white text-sm font-medium hover:bg-science-800 transition-all duration-300 shadow-lg hover:shadow-science-500/25 hover-trigger">Contact Us</a>
+                    </div>
+
+                    <!-- Mobile menu button -->
+                    <div class="md:hidden flex items-center">
+                        <button class="text-slate-600 hover:text-science-900 focus:outline-none">
+                            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" /></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Project Header / Hero -->
+    <section class="relative pt-32 pb-20 bg-white">
+        <div class="absolute top-0 right-0 w-1/3 h-full bg-green-50 skew-x-12 transform translate-x-20 opacity-50 z-0"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <!-- Breadcrumb -->
+            <div class="flex items-center space-x-2 text-sm text-slate-500 mb-6">
+                <a href="projects.html" class="hover:text-science-600 transition-colors">Projects</a>
+                <span>/</span>
+                <span class="text-science-600 font-semibold">Genetics</span>
+            </div>
+
+            <div class="flex flex-col lg:flex-row gap-12 items-start">
+                <div class="lg:w-2/3">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded bg-green-100 text-green-800 text-xs font-bold uppercase tracking-wider mb-4">
+                        <span class="w-2 h-2 rounded-full bg-green-600"></span> Completed
+                    </div>
+                    <h1 class="text-4xl md:text-6xl font-display font-bold text-science-900 mb-6 leading-tight page-element">
+                        DNA Barcoding of Himalayan <span class="text-bio-600">Rhododendron</span>
+                    </h1>
+                    <p class="text-xl text-slate-600 font-light leading-relaxed page-element">
+                        Establishment of a comprehensive genetic library for all 32 indigenous species of Rhododendron found in Nepal to aid conservation and prevent illegal trade.
+                    </p>
+                </div>
+                
+                <!-- Quick Stats Box -->
+                <div class="lg:w-1/3 w-full bg-science-900 rounded-2xl p-8 text-white shadow-xl shadow-science-900/20 page-element">
+                    <div class="space-y-6">
+                        <div>
+                            <span class="block text-science-400 text-xs uppercase tracking-widest mb-1">Project ID</span>
+                            <span class="font-mono text-lg">GEN-2022-04</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <div>
+                                <span class="block text-science-400 text-xs uppercase tracking-widest mb-1">Duration</span>
+                                <span class="font-bold text-lg">18 Months</span>
+                            </div>
+                            <div>
+                                <span class="block text-science-400 text-xs uppercase tracking-widest mb-1">Region</span>
+                                <span class="font-bold text-lg">Annapurna & Langtang</span>
+                            </div>
+                        </div>
+                        <div>
+                            <span class="block text-science-400 text-xs uppercase tracking-widest mb-1">Funding Partner</span>
+                            <span class="font-bold text-lg">WWF Nepal</span>
+                        </div>
+                        <div>
+                            <span class="block text-science-400 text-xs uppercase tracking-widest mb-1">Total Budget</span>
+                            <span class="font-bold text-lg">$120,000 USD</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content Grid -->
+    <section class="py-16 bg-white border-t border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row gap-16">
+                
+                <!-- Left Column: Narrative -->
+                <div class="lg:w-2/3 space-y-16">
+                    <!-- Challenge -->
+                    <div id="overview" class="content-block">
+                        <h3 class="text-2xl font-bold text-science-900 mb-4 flex items-center">
+                            <span class="w-8 h-1 bg-bio-500 mr-4 rounded-full"></span> The Challenge
+                        </h3>
+                        <p class="text-slate-600 leading-relaxed mb-4">
+                            Nepal is home to over 30 species of Rhododendron, including the national flower, *R. arboreum*. However, morphological similarities between species make identification difficult, especially when not in bloom. This ambiguity hampers conservation efforts and makes it difficult to monitor the illegal trade of protected species.
+                        </p>
+                        <p class="text-slate-600 leading-relaxed">
+                            Traditional taxonomic methods are time-consuming and require expert knowledge that is increasingly rare. A rapid, accurate molecular identification tool was urgently needed.
+                        </p>
+                    </div>
+
+                    <!-- Approach -->
+                    <div class="content-block">
+                        <h3 class="text-2xl font-bold text-science-900 mb-4 flex items-center">
+                            <span class="w-8 h-1 bg-science-500 mr-4 rounded-full"></span> Our Approach
+                        </h3>
+                        <p class="text-slate-600 leading-relaxed mb-6">
+                            We employed a standard DNA barcoding protocol utilizing two chloroplast gene regions: <strong>rbcL</strong> and <strong>matK</strong>.
+                        </p>
+                        
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div class="p-6 bg-slate-50 rounded-xl border border-slate-100">
+                                <h4 class="font-bold text-science-800 mb-2">1. Sampling</h4>
+                                <p class="text-sm text-slate-500">Collected leaf samples from 500+ individuals across different elevations (1500m - 4000m).</p>
+                            </div>
+                            <div class="p-6 bg-slate-50 rounded-xl border border-slate-100">
+                                <h4 class="font-bold text-science-800 mb-2">2. Sequencing</h4>
+                                <p class="text-sm text-slate-500">Amplified target regions using PCR and sequenced using Sanger method.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Impact -->
+                    <div id="impact" class="content-block">
+                        <h3 class="text-2xl font-bold text-science-900 mb-4 flex items-center">
+                            <span class="w-8 h-1 bg-bio-500 mr-4 rounded-full"></span> Impact & Results
+                        </h3>
+                        <ul class="space-y-4">
+                            <li class="flex items-start">
+                                <svg class="w-6 h-6 text-green-500 mr-3 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                <span class="text-slate-600"><strong>98% Identification Rate:</strong> The combined rbcL+matK markers successfully discriminated 98% of the species.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <svg class="w-6 h-6 text-green-500 mr-3 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                <span class="text-slate-600"><strong>Cryptic Species Found:</strong> Genetic analysis suggested the presence of two previously unrecognized subspecies in Eastern Nepal.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <svg class="w-6 h-6 text-green-500 mr-3 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                <span class="text-slate-600"><strong>Digital Library:</strong> Sequences uploaded to GenBank and BOLD (Barcode of Life Data System) for global access.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Right Column: Sidebar -->
+                <div class="lg:w-1/3 space-y-8">
+                    <!-- Timeline Widget -->
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                        <h4 class="font-bold text-science-900 mb-6">Project Timeline</h4>
+                        <div class="relative space-y-6 pl-4 border-l-2 border-slate-100">
+                            <div class="relative pl-6">
+                                <div class="absolute -left-[21px] top-1 w-4 h-4 rounded-full bg-green-500 border-2 border-white"></div>
+                                <p class="text-xs text-slate-400 font-bold uppercase">Jan 2022</p>
+                                <p class="text-sm font-medium text-slate-800">Field Expedition Start</p>
+                            </div>
+                            <div class="relative pl-6">
+                                <div class="absolute -left-[21px] top-1 w-4 h-4 rounded-full bg-green-500 border-2 border-white"></div>
+                                <p class="text-xs text-slate-400 font-bold uppercase">Jun 2022</p>
+                                <p class="text-sm font-medium text-slate-800">Lab Analysis Phase</p>
+                            </div>
+                            <div class="relative pl-6">
+                                <div class="absolute -left-[21px] top-1 w-4 h-4 rounded-full bg-green-500 border-2 border-white"></div>
+                                <p class="text-xs text-slate-400 font-bold uppercase">Dec 2022</p>
+                                <p class="text-sm font-medium text-slate-800">Data Validation</p>
+                            </div>
+                            <div class="relative pl-6">
+                                <div class="absolute -left-[21px] top-1 w-4 h-4 rounded-full bg-science-900 border-2 border-white"></div>
+                                <p class="text-xs text-slate-400 font-bold uppercase">Mar 2023</p>
+                                <p class="text-sm font-medium text-slate-800">Report Publication</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Team Widget -->
+                    <div class="bg-bio-50 p-6 rounded-2xl border border-bio-100">
+                        <h4 class="font-bold text-science-900 mb-6">Research Team</h4>
+                        <div class="flex items-center mb-4">
+                            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" class="w-12 h-12 rounded-full object-cover mr-4 border-2 border-white shadow-sm" alt="Lead">
+                            <div>
+                                <p class="text-sm font-bold text-science-900">Dr. Aarati Sharma</p>
+                                <p class="text-xs text-science-600">Principal Investigator</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 rounded-full bg-white flex items-center justify-center text-bio-600 font-bold text-xs border border-bio-200 mr-4 shadow-sm">+4</div>
+                            <div>
+                                <p class="text-sm font-medium text-slate-600">PhD Candidates</p>
+                                <p class="text-xs text-slate-400">Genetics Department</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Resources Widget -->
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                        <h4 class="font-bold text-science-900 mb-4">Outputs</h4>
+                        <a href="#" class="flex items-center justify-between p-3 rounded-lg hover:bg-slate-50 transition-colors group mb-2">
+                            <div class="flex items-center">
+                                <svg class="w-5 h-5 text-red-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
+                                <span class="text-sm text-slate-600 font-medium group-hover:text-science-700">Final Report.pdf</span>
+                            </div>
+                            <svg class="w-4 h-4 text-slate-300 group-hover:text-science-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                        </a>
+                        <a href="#" class="flex items-center justify-between p-3 rounded-lg hover:bg-slate-50 transition-colors group">
+                            <div class="flex items-center">
+                                <svg class="w-5 h-5 text-blue-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                                <span class="text-sm text-slate-600 font-medium group-hover:text-science-700">Sequence Data.csv</span>
+                            </div>
+                            <svg class="w-4 h-4 text-slate-300 group-hover:text-science-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery -->
+    <section id="gallery" class="py-24 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h3 class="text-2xl font-bold text-science-900 mb-8">Fieldwork Gallery</h3>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="aspect-square rounded-xl overflow-hidden group relative">
+                    <img src="https://images.unsplash.com/photo-1615937657715-bc7b4b7962c1?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Rhododendron Bloom" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                </div>
+                <div class="aspect-square rounded-xl overflow-hidden group relative">
+                    <img src="https://images.unsplash.com/photo-1596726884803-a15865a77038?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Leaf Sample" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                </div>
+                <div class="aspect-square rounded-xl overflow-hidden group relative">
+                    <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Lab Work" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                </div>
+                <div class="aspect-square rounded-xl overflow-hidden group relative">
+                    <img src="https://images.unsplash.com/photo-1576086213369-97a306d36557?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Microscopy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-100 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center">
+            <div class="mb-4 md:mb-0">
+                <span class="font-display font-bold text-xl tracking-tight text-science-900">NIBARC<span class="text-bio-500">.</span></span>
+                <p class="text-slate-500 text-sm mt-1">© 2024 National Institute of Biomedical & Applied Research</p>
+            </div>
+            <div class="flex space-x-6">
+                <a href="#" class="text-slate-400 hover:text-science-500 transition-colors hover-trigger">Privacy Policy</a>
+                <a href="#" class="text-slate-400 hover:text-science-500 transition-colors hover-trigger">Terms of Service</a>
+                <a href="#" class="text-slate-400 hover:text-science-500 transition-colors hover-trigger">Twitter</a>
+                <a href="#" class="text-slate-400 hover:text-science-500 transition-colors hover-trigger">Facebook</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Preloader
+        window.addEventListener('load', () => {
+            const tl = gsap.timeline();
+            tl.to("#loader div", { opacity: 0, duration: 0.5, delay: 0.5 })
+              .to("#loader", { yPercent: -100, duration: 1, ease: "power4.inOut" })
+              .from(".page-element", { y: 30, opacity: 0, duration: 0.8, stagger: 0.1, ease: "power2.out" }, "-=0.5");
+        });
+
+        // Navbar Scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('shadow-md');
+                nav.querySelector('.glass').classList.add('bg-white/90');
+                nav.querySelector('.glass').classList.remove('bg-white/70');
+            } else {
+                nav.classList.remove('shadow-md');
+                nav.querySelector('.glass').classList.remove('bg-white/90');
+                nav.querySelector('.glass').classList.add('bg-white/70');
+            }
+        });
+
+        // Content Animation
+        gsap.utils.toArray('.content-block').forEach((block) => {
+            gsap.fromTo(block, 
+                { y: 30, opacity: 0 },
+                {
+                    y: 0, opacity: 1, duration: 0.8, ease: "power3.out",
+                    scrollTrigger: { trigger: block, start: "top 80%" }
+                }
+            );
+        });
+
+        // Custom Cursor
+        const cursorDot = document.querySelector('.cursor-dot');
+        const cursorOutline = document.querySelector('.cursor-outline');
+
+        if (matchMedia('(pointer:fine)').matches) {
+            window.addEventListener('mousemove', (e) => {
+                cursorDot.style.left = `${e.clientX}px`;
+                cursorDot.style.top = `${e.clientY}px`;
+                cursorOutline.animate({ left: `${e.clientX}px`, top: `${e.clientY}px` }, { duration: 500, fill: "forwards" });
+            });
+
+            document.querySelectorAll('.hover-trigger, a, button').forEach(trigger => {
+                trigger.addEventListener('mouseenter', () => {
+                    cursorOutline.style.width = '60px';
+                    cursorOutline.style.height = '60px';
+                    cursorOutline.style.backgroundColor = 'rgba(16, 185, 129, 0.1)';
+                    cursorDot.style.transform = 'translate(-50%, -50%) scale(1.5)';
+                });
+                trigger.addEventListener('mouseleave', () => {
+                    cursorOutline.style.width = '40px';
+                    cursorOutline.style.height = '40px';
+                    cursorOutline.style.backgroundColor = 'transparent';
+                    cursorDot.style.transform = 'translate(-50%, -50%) scale(1)';
+                });
+            });
+        } else {
+            cursorDot.style.display = 'none';
+            cursorOutline.style.display = 'none';
+        }
+    </script>
+</body>
+</html>

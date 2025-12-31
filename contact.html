@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | NIBARC</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        // "Greenery" Theme Palette
+                        science: {
+                            900: '#022c22', // Deep Forest Green
+                            800: '#064e3b', // Dark Emerald
+                            700: '#047857',
+                            600: '#059669',
+                            500: '#10b981', // Primary Emerald
+                            400: '#34d399',
+                        },
+                        bio: {
+                            600: '#65a30d',
+                            500: '#84cc16', // Fresh Lime
+                            400: '#a3e635',
+                            50: '#f7fee7', // Very light lime
+                        }
+                    },
+                    backgroundImage: {
+                        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS -->
+    <style>
+        body {
+            background-color: #f0fdf4;
+            overflow-x: hidden;
+            cursor: none;
+        }
+
+        /* Custom Cursor */
+        .cursor-dot,
+        .cursor-outline {
+            position: fixed;
+            top: 0;
+            left: 0;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            z-index: 9999;
+            pointer-events: none;
+        }
+
+        .cursor-dot {
+            width: 8px;
+            height: 8px;
+            background-color: #10b981;
+        }
+
+        .cursor-outline {
+            width: 40px;
+            height: 40px;
+            border: 1px solid rgba(16, 185, 129, 0.5);
+            transition: width 0.2s, height 0.2s, background-color 0.2s;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #022c22;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #064e3b;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #10b981;
+        }
+
+        /* Glassmorphism */
+        .glass {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(16, 185, 129, 0.1);
+        }
+        
+        /* Preloader */
+        #loader {
+            position: fixed;
+            inset: 0;
+            background: #022c22;
+            z-index: 10000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* FAQ Accordion Transition */
+        details > summary {
+            list-style: none;
+        }
+        details > summary::-webkit-details-marker {
+            display: none;
+        }
+        details[open] summary ~ * {
+            animation: sweep .5s ease-in-out;
+        }
+        @keyframes sweep {
+            0%    {opacity: 0; margin-top: -10px}
+            100%  {opacity: 1; margin-top: 0px}
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased">
+
+    <!-- Custom Cursor -->
+    <div class="cursor-dot hidden md:block"></div>
+    <div class="cursor-outline hidden md:block"></div>
+
+    <!-- Preloader -->
+    <div id="loader">
+        <div class="text-white font-display text-4xl font-bold tracking-widest animate-pulse flex items-center gap-2">
+            <svg class="w-10 h-10 text-bio-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+            CONTACT
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 transition-all duration-300 top-0" id="navbar">
+        <div class="glass w-full">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between items-center h-20">
+                    <!-- Logo -->
+                    <a href="index.html" class="flex-shrink-0 flex items-center gap-2 cursor-pointer hover-trigger">
+                        <div class="w-8 h-8 rounded bg-gradient-to-br from-science-600 to-bio-500 flex items-center justify-center text-white font-bold shadow-lg shadow-science-500/30">N</div>
+                        <span class="font-display font-bold text-xl tracking-tight text-science-900">NIBARC<span class="text-bio-500">.</span></span>
+                    </a>
+
+                    <!-- Desktop Menu -->
+                    <div class="hidden md:flex space-x-8 items-center">
+                        <a href="index.html" class="text-sm font-medium text-slate-600 hover:text-science-600 transition-colors hover-trigger">Home</a>
+                        <a href="about.html" class="text-sm font-medium text-slate-600 hover:text-science-600 transition-colors hover-trigger">About</a>
+                        <a href="projects.html" class="text-sm font-medium text-slate-600 hover:text-science-600 transition-colors hover-trigger">Projects</a>
+                        <a href="#form" class="text-sm font-medium text-science-700 hover:text-science-600 transition-colors hover-trigger">Get in Touch</a>
+                        <a href="#faq" class="text-sm font-medium text-slate-600 hover:text-science-600 transition-colors hover-trigger">FAQ</a>
+                        <a href="#location" class="px-5 py-2.5 rounded-full bg-science-900 text-white text-sm font-medium hover:bg-science-800 transition-all duration-300 shadow-lg hover:shadow-science-500/25 hover-trigger">Visit Us</a>
+                    </div>
+
+                    <!-- Mobile menu button -->
+                    <div class="md:hidden flex items-center">
+                        <button class="text-slate-600 hover:text-science-900 focus:outline-none">
+                            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" /></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative h-[50vh] flex items-center justify-center overflow-hidden bg-science-900 pt-20">
+        <!-- Abstract Background -->
+        <div class="absolute inset-0 z-0 opacity-30">
+            <div class="absolute top-1/4 right-1/4 w-96 h-96 bg-bio-500 rounded-full mix-blend-overlay filter blur-[100px] animate-blob"></div>
+            <div class="absolute bottom-1/4 left-1/4 w-96 h-96 bg-green-500 rounded-full mix-blend-overlay filter blur-[100px] animate-blob animation-delay-2000"></div>
+            <div class="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20"></div>
+        </div>
+
+        <div class="relative z-10 max-w-5xl mx-auto px-4 text-center">
+            <div class="inline-block px-4 py-1.5 rounded-full border border-science-700 bg-science-800/50 backdrop-blur-sm text-bio-400 text-xs font-semibold tracking-wider uppercase mb-6 page-element">
+                Connect With Us
+            </div>
+            <h1 class="text-5xl md:text-6xl font-display font-bold text-white mb-6 leading-tight page-element">
+                Let's <span class="text-transparent bg-clip-text bg-gradient-to-r from-bio-400 to-green-300">Collaborate</span>
+            </h1>
+            <p class="text-lg text-slate-300 font-light page-element leading-relaxed max-w-2xl mx-auto">
+                Whether you're a prospective PhD student, an international partner, or a media representative, we'd love to hear from you.
+            </p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <section id="form" class="py-24 bg-white relative -mt-20 z-20 rounded-t-[3rem]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-16">
+                
+                <!-- Left: Contact Form -->
+                <div class="bg-white p-8 md:p-12 rounded-3xl shadow-xl shadow-science-900/5 border border-slate-100 page-element">
+                    <h3 class="text-2xl font-display font-bold text-science-900 mb-8">Send us a Message</h3>
+                    
+                    <form class="space-y-6">
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label for="name" class="block text-sm font-medium text-slate-500 mb-2">Full Name</label>
+                                <input type="text" id="name" class="w-full px-4 py-3 rounded-lg bg-slate-50 border border-slate-200 focus:border-bio-500 focus:ring-1 focus:ring-bio-500 outline-none transition-all" placeholder="John Doe">
+                            </div>
+                            <div>
+                                <label for="email" class="block text-sm font-medium text-slate-500 mb-2">Email Address</label>
+                                <input type="email" id="email" class="w-full px-4 py-3 rounded-lg bg-slate-50 border border-slate-200 focus:border-bio-500 focus:ring-1 focus:ring-bio-500 outline-none transition-all" placeholder="john@example.com">
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label for="department" class="block text-sm font-medium text-slate-500 mb-2">Department</label>
+                            <div class="relative">
+                                <select id="department" class="w-full px-4 py-3 rounded-lg bg-slate-50 border border-slate-200 focus:border-bio-500 focus:ring-1 focus:ring-bio-500 outline-none transition-all appearance-none cursor-pointer">
+                                    <option>General Inquiry</option>
+                                    <option>Phytochemistry Lab</option>
+                                    <option>Genetics & Biotechnology</option>
+                                    <option>Environmental Science</option>
+                                    <option>Partnerships & Grants</option>
+                                </select>
+                                <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-slate-500">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="message" class="block text-sm font-medium text-slate-500 mb-2">Message</label>
+                            <textarea id="message" rows="5" class="w-full px-4 py-3 rounded-lg bg-slate-50 border border-slate-200 focus:border-bio-500 focus:ring-1 focus:ring-bio-500 outline-none transition-all" placeholder="How can we help?"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full py-4 bg-science-900 text-white font-bold rounded-lg hover:bg-science-800 transition-colors shadow-lg shadow-science-900/20 hover-trigger">
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Right: Contact Info & Map -->
+                <div class="space-y-8 page-element">
+                    <!-- Cards -->
+                    <div class="grid sm:grid-cols-2 gap-6">
+                        <div class="bg-bio-50 p-6 rounded-2xl border border-bio-100 hover:border-bio-300 transition-colors group">
+                            <div class="w-10 h-10 bg-white rounded-lg flex items-center justify-center text-bio-600 mb-4 shadow-sm">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                            </div>
+                            <h4 class="font-bold text-science-900 mb-1">Email Us</h4>
+                            <p class="text-sm text-slate-600">info@nibarc.org.np</p>
+                            <p class="text-sm text-slate-600">grants@nibarc.org.np</p>
+                        </div>
+                        <div class="bg-science-50 p-6 rounded-2xl border border-science-100 hover:border-science-300 transition-colors group">
+                            <div class="w-10 h-10 bg-white rounded-lg flex items-center justify-center text-science-600 mb-4 shadow-sm">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+                            </div>
+                            <h4 class="font-bold text-science-900 mb-1">Call Us</h4>
+                            <p class="text-sm text-slate-600">+977 986-4334993</p>
+                            <p class="text-sm text-slate-600">+977 01-4331322</p>
+                        </div>
+                    </div>
+
+                    <!-- Map Placeholder -->
+                    <div id="location" class="relative w-full h-80 bg-slate-200 rounded-3xl overflow-hidden shadow-inner group">
+                        <!-- Stylized Map Image -->
+                        <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Map Location" class="w-full h-full object-cover opacity-60 group-hover:scale-105 transition-transform duration-700">
+                        
+                        <!-- Overlay Content -->
+                        <div class="absolute inset-0 flex flex-col justify-center items-center bg-science-900/20 backdrop-blur-[2px]">
+                            <div class="bg-white px-6 py-4 rounded-xl shadow-lg flex items-center gap-4 animate-bounce">
+                                <div class="w-10 h-10 bg-bio-100 rounded-full flex items-center justify-center text-bio-600">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                                </div>
+                                <div>
+                                    <p class="font-bold text-science-900 text-sm">NIBARC HQ</p>
+                                    <p class="text-xs text-slate-500">Kirtipur, Kathmandu</p>
+                                </div>
+                            </div>
+                            <a href="https://maps.google.com" target="_blank" class="mt-4 px-4 py-2 bg-science-900 text-white text-xs font-bold rounded-full hover:bg-bio-600 transition-colors">Open in Google Maps</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="py-24 bg-slate-50">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-bio-600 font-semibold tracking-wide uppercase text-sm mb-3">Common Questions</h2>
+                <h3 class="text-3xl font-display font-bold text-science-900">Frequently Asked Questions</h3>
+            </div>
+
+            <div class="space-y-4">
+                <!-- FAQ 1 -->
+                <details class="group bg-white rounded-xl border border-slate-200 open:border-bio-300 transition-all">
+                    <summary class="flex justify-between items-center p-6 cursor-pointer list-none">
+                        <span class="font-bold text-science-900 group-hover:text-bio-600 transition-colors">Are there internship opportunities for undergraduates?</span>
+                        <span class="transition group-open:rotate-180">
+                            <svg fill="none" height="24" shape-rendering="geometricPrecision" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24" width="24"><path d="M6 9l6 6 6-6"></path></svg>
+                        </span>
+                    </summary>
+                    <div class="text-slate-600 px-6 pb-6 text-sm leading-relaxed">
+                        Yes, NIBARC accepts a limited number of undergraduate interns each semester. Please check our "Join Us" section on the Team page or email your CV to hr@nibarc.org.np.
+                    </div>
+                </details>
+
+                <!-- FAQ 2 -->
+                <details class="group bg-white rounded-xl border border-slate-200 open:border-bio-300 transition-all">
+                    <summary class="flex justify-between items-center p-6 cursor-pointer list-none">
+                        <span class="font-bold text-science-900 group-hover:text-bio-600 transition-colors">Can I visit the laboratory for educational purposes?</span>
+                        <span class="transition group-open:rotate-180">
+                            <svg fill="none" height="24" shape-rendering="geometricPrecision" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24" width="24"><path d="M6 9l6 6 6-6"></path></svg>
+                        </span>
+                    </summary>
+                    <div class="text-slate-600 px-6 pb-6 text-sm leading-relaxed">
+                        We welcome school and university visits. Visits must be scheduled at least 2 weeks in advance. Please use the contact form above and select "General Inquiry".
+                    </div>
+                </details>
+
+                <!-- FAQ 3 -->
+                <details class="group bg-white rounded-xl border border-slate-200 open:border-bio-300 transition-all">
+                    <summary class="flex justify-between items-center p-6 cursor-pointer list-none">
+                        <span class="font-bold text-science-900 group-hover:text-bio-600 transition-colors">How can international researchers collaborate with NIBARC?</span>
+                        <span class="transition group-open:rotate-180">
+                            <svg fill="none" height="24" shape-rendering="geometricPrecision" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24" width="24"><path d="M6 9l6 6 6-6"></path></svg>
+                        </span>
+                    </summary>
+                    <div class="text-slate-600 px-6 pb-6 text-sm leading-relaxed">
+                        We have a dedicated International Desk. Please contact Dr. Sarita Gurung directly or select "Partnerships & Grants" in the form above to initiate a dialogue.
+                    </div>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-100 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center">
+            <div class="mb-4 md:mb-0">
+                <span class="font-display font-bold text-xl tracking-tight text-science-900">NIBARC<span class="text-bio-500">.</span></span>
+                <p class="text-slate-500 text-sm mt-1">© 2024 National Institute of Biomedical & Applied Research</p>
+            </div>
+            <div class="flex space-x-6">
+                <a href="#" class="text-slate-400 hover:text-science-500 transition-colors hover-trigger">Privacy Policy</a>
+                <a href="#" class="text-slate-400 hover:text-science-500 transition-colors hover-trigger">Terms of Service</a>
+                <a href="#" class="text-slate-400 hover:text-science-500 transition-colors hover-trigger">Twitter</a>
+                <a href="#" class="text-slate-400 hover:text-science-500 transition-colors hover-trigger">Facebook</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Preloader
+        window.addEventListener('load', () => {
+            const tl = gsap.timeline();
+            tl.to("#loader div", { opacity: 0, duration: 0.5, delay: 0.5 })
+              .to("#loader", { yPercent: -100, duration: 1, ease: "power4.inOut" })
+              .from(".page-element", { y: 30, opacity: 0, duration: 0.8, stagger: 0.1, ease: "power2.out" }, "-=0.5");
+        });
+
+        // Navbar Scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('shadow-md');
+                nav.querySelector('.glass').classList.add('bg-white/90');
+                nav.querySelector('.glass').classList.remove('bg-white/70');
+            } else {
+                nav.classList.remove('shadow-md');
+                nav.querySelector('.glass').classList.remove('bg-white/90');
+                nav.querySelector('.glass').classList.add('bg-white/70');
+            }
+        });
+
+        // Form Animation
+        gsap.from("#form > div", {
+            scrollTrigger: { trigger: "#form", start: "top 70%" },
+            y: 50, opacity: 0, duration: 1, ease: "power3.out"
+        });
+
+        // FAQ Animation
+        gsap.from("details", {
+            scrollTrigger: { trigger: "#faq", start: "top 80%" },
+            y: 20, opacity: 0, duration: 0.6, stagger: 0.1, ease: "power2.out"
+        });
+
+        // Custom Cursor
+        const cursorDot = document.querySelector('.cursor-dot');
+        const cursorOutline = document.querySelector('.cursor-outline');
+
+        if (matchMedia('(pointer:fine)').matches) {
+            window.addEventListener('mousemove', (e) => {
+                cursorDot.style.left = `${e.clientX}px`;
+                cursorDot.style.top = `${e.clientY}px`;
+                cursorOutline.animate({ left: `${e.clientX}px`, top: `${e.clientY}px` }, { duration: 500, fill: "forwards" });
+            });
+
+            document.querySelectorAll('.hover-trigger, a, button, select, input, textarea, summary').forEach(trigger => {
+                trigger.addEventListener('mouseenter', () => {
+                    cursorOutline.style.width = '60px';
+                    cursorOutline.style.height = '60px';
+                    cursorOutline.style.backgroundColor = 'rgba(16, 185, 129, 0.1)';
+                    cursorDot.style.transform = 'translate(-50%, -50%) scale(1.5)';
+                });
+                trigger.addEventListener('mouseleave', () => {
+                    cursorOutline.style.width = '40px';
+                    cursorOutline.style.height = '40px';
+                    cursorOutline.style.backgroundColor = 'transparent';
+                    cursorDot.style.transform = 'translate(-50%, -50%) scale(1)';
+                });
+            });
+        } else {
+            cursorDot.style.display = 'none';
+            cursorOutline.style.display = 'none';
+        }
+    </script>
+</body>
+</html>

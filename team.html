@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Team | NIBARC</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        // "Greenery" Theme Palette
+                        science: {
+                            900: '#022c22', // Deep Forest Green
+                            800: '#064e3b', // Dark Emerald
+                            700: '#047857',
+                            600: '#059669',
+                            500: '#10b981', // Primary Emerald
+                            400: '#34d399',
+                        },
+                        bio: {
+                            600: '#65a30d',
+                            500: '#84cc16', // Fresh Lime
+                            400: '#a3e635',
+                            50: '#f7fee7', // Very light lime
+                        }
+                    },
+                    backgroundImage: {
+                        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS -->
+    <style>
+        body {
+            background-color: #f0fdf4;
+            overflow-x: hidden;
+            cursor: none;
+        }
+
+        /* Custom Cursor */
+        .cursor-dot,
+        .cursor-outline {
+            position: fixed;
+            top: 0;
+            left: 0;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            z-index: 9999;
+            pointer-events: none;
+        }
+
+        .cursor-dot {
+            width: 8px;
+            height: 8px;
+            background-color: #10b981;
+        }
+
+        .cursor-outline {
+            width: 40px;
+            height: 40px;
+            border: 1px solid rgba(16, 185, 129, 0.5);
+            transition: width 0.2s, height 0.2s, background-color 0.2s;
+        }
+
+        /* Hide Cursor on Touch Devices */
+        @media (hover: none) and (pointer: coarse) {
+            .cursor-dot, .cursor-outline {
+                display: none;
+            }
+            body {
+                cursor: auto;
+            }
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #022c22;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #064e3b;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #10b981;
+        }
+
+        /* Glassmorphism */
+        .glass {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(16, 185, 129, 0.1);
+        }
+        
+        /* Preloader */
+        #loader {
+            position: fixed;
+            inset: 0;
+            background: #022c22;
+            z-index: 10000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased">
+
+    <!-- Custom Cursor -->
+    <div class="cursor-dot hidden md:block"></div>
+    <div class="cursor-outline hidden md:block"></div>
+
+    <!-- Preloader -->
+    <div id="loader">
+        <div class="text-white font-display text-4xl font-bold tracking-widest animate-pulse flex items-center gap-2">
+            <svg class="w-10 h-10 text-bio-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+            TEAM
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 transition-all duration-300 top-0" id="navbar">
+        <div class="glass w-full">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between items-center h-20">
+                    <!-- Logo -->
+                    <a href="index.html" class="flex-shrink-0 flex items-center gap-2 cursor-pointer hover-trigger">
+                        <div class="w-8 h-8 rounded bg-gradient-to-br from-science-600 to-bio-500 flex items-center justify-center text-white font-bold shadow-lg shadow-science-500/30">N</div>
+                        <span class="font-display font-bold text-xl tracking-tight text-science-900">NIBARC<span class="text-bio-500">.</span></span>
+                    </a>
+
+                    <!-- Desktop Menu (Hidden on mobile/tablet, Visible on LG screens) -->
+                    <div class="hidden lg:flex space-x-6 items-center">
+                        <a href="index.html" class="text-sm font-medium text-slate-600 hover:text-science-600 transition-colors hover-trigger">Home</a>
+                        <a href="about.html" class="text-sm font-medium text-slate-600 hover:text-science-600 transition-colors hover-trigger">About</a>
+                        <a href="case-study.html" class="text-sm font-medium text-slate-600 hover:text-science-600 transition-colors hover-trigger">Case Study</a>
+                        <a href="methodology.html" class="text-sm font-medium text-slate-600 hover:text-science-600 transition-colors hover-trigger">Methodology</a>
+                        <a href="mission.html" class="text-sm font-medium text-slate-600 hover:text-science-600 transition-colors hover-trigger">Mission</a>
+                        <a href="projects.html" class="text-sm font-medium text-slate-600 hover:text-science-600 transition-colors hover-trigger">Projects</a>
+                        <a href="research.html" class="text-sm font-medium text-slate-600 hover:text-science-600 transition-colors hover-trigger">Research</a>
+                        <a href="team.html" class="text-sm font-medium text-science-700 hover:text-science-600 transition-colors hover-trigger">Team</a>
+                        <a href="contact.html" class="px-5 py-2.5 rounded-full bg-science-900 text-white text-sm font-medium hover:bg-science-800 transition-all duration-300 shadow-lg hover:shadow-science-500/25 hover-trigger">Contact</a>
+                    </div>
+
+                    <!-- Mobile menu button (Visible on mobile/tablet) -->
+                    <div class="lg:hidden flex items-center">
+                        <button id="mobile-menu-btn" class="text-slate-600 hover:text-science-900 focus:outline-none p-2">
+                            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Mobile Menu Dropdown -->
+            <div id="mobile-menu" class="hidden lg:hidden bg-white/95 backdrop-blur-lg border-t border-slate-100 absolute top-20 left-0 w-full shadow-lg h-screen overflow-y-auto">
+                <div class="px-6 pt-8 pb-32 space-y-6 flex flex-col items-center">
+                    <a href="index.html" class="mobile-link block text-xl font-medium text-slate-700 hover:text-science-600">Home</a>
+                    <a href="about.html" class="mobile-link block text-xl font-medium text-slate-700 hover:text-science-600">About</a>
+                    <a href="case-study.html" class="mobile-link block text-xl font-medium text-slate-700 hover:text-science-600">Case Study</a>
+                    <a href="methodology.html" class="mobile-link block text-xl font-medium text-slate-700 hover:text-science-600">Methodology</a>
+                    <a href="mission.html" class="mobile-link block text-xl font-medium text-slate-700 hover:text-science-600">Mission</a>
+                    <a href="projects.html" class="mobile-link block text-xl font-medium text-slate-700 hover:text-science-600">Projects</a>
+                    <a href="research.html" class="mobile-link block text-xl font-medium text-slate-700 hover:text-science-600">Research</a>
+                    <a href="team.html" class="mobile-link block text-xl font-medium text-science-700 hover:text-science-600">Team</a>
+                    <a href="contact.html" class="mobile-link block w-full max-w-xs px-6 py-4 text-center rounded-full bg-science-900 text-white text-xl font-medium hover:bg-science-800 shadow-xl mt-4">Contact Us</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative h-[50vh] flex items-center justify-center overflow-hidden bg-science-900 pt-20">
+        <!-- Abstract Background -->
+        <div class="absolute inset-0 z-0 opacity-20">
+            <div class="absolute top-1/2 left-1/2 w-96 h-96 bg-bio-500 rounded-full mix-blend-overlay filter blur-[100px] animate-blob transform -translate-x-1/2 -translate-y-1/2"></div>
+            <div class="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20"></div>
+        </div>
+
+        <div class="relative z-10 max-w-5xl mx-auto px-4 text-center">
+            <div class="inline-block px-4 py-1.5 rounded-full border border-science-700 bg-science-800/50 backdrop-blur-sm text-bio-400 text-xs font-semibold tracking-wider uppercase mb-6 page-element">
+                Our People
+            </div>
+            <h1 class="text-5xl md:text-6xl font-display font-bold text-white mb-6 leading-tight page-element">
+                The Minds Behind <br>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-bio-400 to-green-300">The Science</span>
+            </h1>
+            <p class="text-lg text-slate-300 font-light page-element leading-relaxed max-w-2xl mx-auto">
+                A multidisciplinary team of biologists, chemists, and environmental scientists dedicated to exploring the frontiers of Himalayan research.
+            </p>
+        </div>
+    </section>
+
+    <!-- Executive Leadership -->
+    <section id="leadership" class="py-24 bg-white relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 section-header">
+                <h2 class="text-science-600 font-semibold tracking-wide uppercase text-sm mb-3">Executive Board</h2>
+                <h3 class="text-4xl font-display font-bold text-science-900">Leadership</h3>
+            </div>
+
+            <div class="flex flex-col md:flex-row justify-center gap-12">
+                <!-- Leader 1 -->
+                <div class="leader-card flex-1 max-w-md bg-slate-50 rounded-2xl overflow-hidden shadow-lg border border-slate-100 group">
+                    <div class="relative h-96 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1537368910025-40009f83891d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Prof. Amit Thapa" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 filter grayscale group-hover:grayscale-0">
+                        <div class="absolute inset-0 bg-gradient-to-t from-science-900 via-transparent to-transparent opacity-80"></div>
+                        <div class="absolute bottom-0 left-0 p-8 w-full">
+                            <h4 class="text-2xl font-bold text-white mb-1">Prof. Amit Thapa</h4>
+                            <p class="text-bio-400 font-medium text-sm mb-4">Executive Director</p>
+                            <p class="text-slate-300 text-sm line-clamp-3 mb-4">
+                                With over 25 years of experience in botanical research, Prof. Thapa leads NIBARC with a vision to integrate traditional ecological knowledge with modern biotechnology.
+                            </p>
+                            <div class="flex space-x-4">
+                                <a href="#" class="text-white hover:text-bio-400"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg></a>
+                                <a href="#" class="text-white hover:text-bio-400"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/></svg></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Leader 2 -->
+                <div class="leader-card flex-1 max-w-md bg-slate-50 rounded-2xl overflow-hidden shadow-lg border border-slate-100 group">
+                    <div class="relative h-96 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Dr. Sarita Gurung" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 filter grayscale group-hover:grayscale-0">
+                        <div class="absolute inset-0 bg-gradient-to-t from-science-900 via-transparent to-transparent opacity-80"></div>
+                        <div class="absolute bottom-0 left-0 p-8 w-full">
+                            <h4 class="text-2xl font-bold text-white mb-1">Dr. Sarita Gurung</h4>
+                            <p class="text-bio-400 font-medium text-sm mb-4">Director of Operations</p>
+                            <p class="text-slate-300 text-sm line-clamp-3 mb-4">
+                                Dr. Gurung oversees the daily operations of the institute's laboratories and field stations, ensuring that all research adheres to international safety and ethical standards.
+                            </p>
+                            <div class="flex space-x-4">
+                                <a href="#" class="text-white hover:text-bio-400"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Faculty & Researchers -->
+    <section id="faculty" class="py-24 bg-bio-50 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 section-header">
+                <h2 class="text-science-600 font-semibold tracking-wide uppercase text-sm mb-3">Our Experts</h2>
+                <h3 class="text-4xl font-display font-bold text-science-900">Department Leads</h3>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Member 1 -->
+                <div class="faculty-card bg-white rounded-xl p-6 shadow-sm border border-slate-100 hover:shadow-lg transition-all group">
+                    <div class="relative w-24 h-24 mx-auto mb-4 rounded-full overflow-hidden border-4 border-bio-100">
+                        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Dr. Rajesh KC" class="w-full h-full object-cover">
+                    </div>
+                    <div class="text-center">
+                        <h4 class="text-lg font-bold text-science-900">Dr. Rajesh KC</h4>
+                        <p class="text-science-600 text-sm font-medium mb-3">HOD, Natural Products</p>
+                        <span class="inline-block px-3 py-1 bg-slate-100 text-slate-500 text-xs rounded-full">Phytochemistry</span>
+                    </div>
+                </div>
+
+                <!-- Member 2 -->
+                <div class="faculty-card bg-white rounded-xl p-6 shadow-sm border border-slate-100 hover:shadow-lg transition-all group">
+                    <div class="relative w-24 h-24 mx-auto mb-4 rounded-full overflow-hidden border-4 border-bio-100">
+                        <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Dr. Anjali Pradhan" class="w-full h-full object-cover">
+                    </div>
+                    <div class="text-center">
+                        <h4 class="text-lg font-bold text-science-900">Dr. Anjali Pradhan</h4>
+                        <p class="text-science-600 text-sm font-medium mb-3">HOD, Biotechnology</p>
+                        <span class="inline-block px-3 py-1 bg-slate-100 text-slate-500 text-xs rounded-full">Genetics</span>
+                    </div>
+                </div>
+
+                <!-- Member 3 -->
+                <div class="faculty-card bg-white rounded-xl p-6 shadow-sm border border-slate-100 hover:shadow-lg transition-all group">
+                    <div class="relative w-24 h-24 mx-auto mb-4 rounded-full overflow-hidden border-4 border-bio-100">
+                        <img src="https://images.unsplash.com/photo-1537368910025-40009f83891d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Dr. Suman Shrestha" class="w-full h-full object-cover">
+                    </div>
+                    <div class="text-center">
+                        <h4 class="text-lg font-bold text-science-900">Dr. Suman Shrestha</h4>
+                        <p class="text-science-600 text-sm font-medium mb-3">HOD, Environmental Science</p>
+                        <span class="inline-block px-3 py-1 bg-slate-100 text-slate-500 text-xs rounded-full">Ecology</span>
+                    </div>
+                </div>
+
+                <!-- Member 4 -->
+                <div class="faculty-card bg-white rounded-xl p-6 shadow-sm border border-slate-100 hover:shadow-lg transition-all group">
+                    <div class="relative w-24 h-24 mx-auto mb-4 rounded-full overflow-hidden border-4 border-bio-100">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Dr. Binod Lama" class="w-full h-full object-cover">
+                    </div>
+                    <div class="text-center">
+                        <h4 class="text-lg font-bold text-science-900">Dr. Binod Lama</h4>
+                        <p class="text-science-600 text-sm font-medium mb-3">HOD, Microbiology</p>
+                        <span class="inline-block px-3 py-1 bg-slate-100 text-slate-500 text-xs rounded-full">Bacteriology</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEW: Research Researchers -->
+    <section class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h3 class="text-xl font-display font-bold text-science-900 mb-8 border-b border-slate-100 pb-4">Field Researchers & Fellows</h3>
+            
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
+                <!-- Researcher 1 -->
+                <div class="bg-slate-50 border border-slate-100 p-4 rounded-xl hover:border-bio-300 transition-colors group text-center">
+                    <div class="w-16 h-16 rounded-full bg-white mb-3 overflow-hidden mx-auto border-2 border-white shadow-sm">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" class="w-full h-full object-cover">
+                    </div>
+                    <h5 class="text-science-900 font-bold text-sm">P. Sharma</h5>
+                    <p class="text-slate-500 text-xs font-medium">PhD Candidate</p>
+                </div>
+                <!-- Researcher 2 -->
+                <div class="bg-slate-50 border border-slate-100 p-4 rounded-xl hover:border-bio-300 transition-colors group text-center">
+                    <div class="w-16 h-16 rounded-full bg-white mb-3 overflow-hidden mx-auto border-2 border-white shadow-sm">
+                        <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" class="w-full h-full object-cover">
+                    </div>
+                    <h5 class="text-science-900 font-bold text-sm">S. Karki</h5>
+                    <p class="text-slate-500 text-xs font-medium">Research Assoc.</p>
+                </div>
+                <!-- Researcher 3 -->
+                <div class="bg-slate-50 border border-slate-100 p-4 rounded-xl hover:border-bio-300 transition-colors group text-center">
+                    <div class="w-16 h-16 rounded-full bg-white mb-3 overflow-hidden mx-auto border-2 border-white shadow-sm">
+                        <img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" class="w-full h-full object-cover">
+                    </div>
+                    <h5 class="text-science-900 font-bold text-sm">R. Thapa</h5>
+                    <p class="text-slate-500 text-xs font-medium">PhD Candidate</p>
+                </div>
+                <!-- Researcher 4 -->
+                <div class="bg-slate-50 border border-slate-100 p-4 rounded-xl hover:border-bio-300 transition-colors group text-center">
+                    <div class="w-16 h-16 rounded-full bg-white mb-3 overflow-hidden mx-auto border-2 border-white shadow-sm">
+                        <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" class="w-full h-full object-cover">
+                    </div>
+                    <h5 class="text-science-900 font-bold text-sm">A. Gurung</h5>
+                    <p class="text-slate-500 text-xs font-medium">Data Analyst</p>
+                </div>
+                <!-- Researcher 5 -->
+                <div class="bg-slate-50 border border-slate-100 p-4 rounded-xl hover:border-bio-300 transition-colors group text-center">
+                    <div class="w-16 h-16 rounded-full bg-white mb-3 overflow-hidden mx-auto border-2 border-white shadow-sm">
+                        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" class="w-full h-full object-cover">
+                    </div>
+                    <h5 class="text-science-900 font-bold text-sm">M. Rai</h5>
+                    <p class="text-slate-500 text-xs font-medium">Lab Tech</p>
+                </div>
+                <!-- Researcher 6 -->
+                <div class="bg-slate-50 border border-slate-100 p-4 rounded-xl hover:border-bio-300 transition-colors group text-center">
+                    <div class="w-16 h-16 rounded-full bg-white mb-3 overflow-hidden mx-auto border-2 border-white shadow-sm">
+                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" class="w-full h-full object-cover">
+                    </div>
+                    <h5 class="text-science-900 font-bold text-sm">J. Doe</h5>
+                    <p class="text-slate-500 text-xs font-medium">Intern</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Advisory Board -->
+    <section class="py-24 bg-white border-t border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 section-header">
+                <h2 class="text-science-600 font-semibold tracking-wide uppercase text-sm mb-3">Guidance</h2>
+                <h3 class="text-4xl font-display font-bold text-science-900">Advisory Board</h3>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 text-center">
+                <div class="p-6">
+                    <h4 class="text-xl font-bold text-science-900">Prof. Dr. Ram Prasad Chaudhary</h4>
+                    <p class="text-sm text-slate-500 mt-2">Emeritus Professor, Botany, Tribhuvan University</p>
+                </div>
+                <div class="p-6">
+                    <h4 class="text-xl font-bold text-science-900">Dr. Sunita Pradhan</h4>
+                    <p class="text-sm text-slate-500 mt-2">Senior Scientist, NAST</p>
+                </div>
+                <div class="p-6">
+                    <h4 class="text-xl font-bold text-science-900">Mr. Dipak Gyawali</h4>
+                    <p class="text-sm text-slate-500 mt-2">Academician, Nepal Academy of Science and Technology</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEW: Alumni Network -->
+    <section class="py-16 bg-bio-50 border-t border-slate-100 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h3 class="text-xl font-display font-bold text-science-900 mb-8 flex items-center justify-center">
+                <span class="w-2 h-2 bg-bio-500 rounded-full mr-3"></span>
+                Alumni Network
+            </h3>
+            
+            <div class="relative w-full overflow-hidden">
+                <div class="flex animate-marquee space-x-12 whitespace-nowrap justify-center">
+                    <div class="flex items-center space-x-2 text-slate-600 font-medium text-sm">
+                        <span>Dr. A. Shrestha [MIT]</span>
+                    </div>
+                    <div class="flex items-center space-x-2 text-slate-600 font-medium text-sm">
+                        <span>Dr. B. Karki [Oxford]</span>
+                    </div>
+                    <div class="flex items-center space-x-2 text-slate-600 font-medium text-sm">
+                        <span>Ms. S. Rana [ETH Zurich]</span>
+                    </div>
+                    <div class="flex items-center space-x-2 text-slate-600 font-medium text-sm">
+                        <span>Mr. P. Joshi [Harvard Med]</span>
+                    </div>
+                    <div class="flex items-center space-x-2 text-slate-600 font-medium text-sm">
+                        <span>Dr. K. Thapa [Tokyo Univ]</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Join Us CTA -->
+    <section class="py-24 bg-science-900 relative overflow-hidden">
+        <div class="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-10"></div>
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+            <h2 class="text-3xl md:text-4xl font-display font-bold text-white mb-6">Join Our Research Family</h2>
+            <p class="text-slate-300 text-lg leading-relaxed mb-10">
+                Are you passionate about Himalayan biodiversity and scientific innovation? We are always looking for dedicated PhD students and research assistants.
+            </p>
+            <a href="index.html#contact" class="inline-block px-8 py-4 bg-bio-500 hover:bg-bio-400 text-science-900 font-bold rounded-full transition-colors hover-trigger shadow-lg shadow-bio-500/20">
+                View Open Positions
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-100 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center">
+            <div class="mb-4 md:mb-0">
+                <span class="font-display font-bold text-xl tracking-tight text-science-900">NIBARC<span class="text-bio-500">.</span></span>
+                <p class="text-slate-500 text-sm mt-1">© 2025 National Institute of Biomedical & Applied Research</p>
+            </div>
+            <div class="flex space-x-6">
+                <a href="#" class="text-slate-400 hover:text-science-500 transition-colors hover-trigger">Privacy Policy</a>
+                <a href="#" class="text-slate-400 hover:text-science-500 transition-colors hover-trigger">Terms of Service</a>
+                <a href="#" class="text-slate-400 hover:text-science-500 transition-colors hover-trigger">Twitter</a>
+                <a href="#" class="text-slate-400 hover:text-science-500 transition-colors hover-trigger">Facebook</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+        let isMenuOpen = false;
+
+        if (mobileMenuBtn && mobileMenu) {
+            mobileMenuBtn.addEventListener('click', () => {
+                isMenuOpen = !isMenuOpen;
+                
+                if (isMenuOpen) {
+                    // Open Menu
+                    mobileMenu.classList.remove('hidden');
+                    document.body.style.overflow = 'hidden'; // Lock scroll
+                    
+                    // Reset positions for animation
+                    gsap.set(mobileMenu, { opacity: 0, y: -20 });
+                    gsap.set(mobileLinks, { opacity: 0, y: -10 });
+
+                    // Animate In
+                    gsap.to(mobileMenu, { 
+                        opacity: 1, 
+                        y: 0, 
+                        duration: 0.4, 
+                        ease: "power3.out" 
+                    });
+                    
+                    gsap.to(mobileLinks, { 
+                        opacity: 1, 
+                        y: 0, 
+                        duration: 0.4, 
+                        stagger: 0.05, 
+                        delay: 0.1, 
+                        ease: "power2.out" 
+                    });
+                } else {
+                    // Close Menu with Animation
+                    closeMobileMenu();
+                }
+            });
+
+            // Close menu when a link is clicked
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    isMenuOpen = false;
+                    closeMobileMenu();
+                });
+            });
+        }
+
+        function closeMobileMenu() {
+            // Animate Out
+            gsap.to(mobileMenu, { 
+                opacity: 0, 
+                y: -20, 
+                duration: 0.3, 
+                ease: "power3.in",
+                onComplete: () => {
+                    mobileMenu.classList.add('hidden');
+                    document.body.style.overflow = ''; // Unlock scroll
+                }
+            });
+        }
+
+        // Preloader
+        window.addEventListener('load', () => {
+            const tl = gsap.timeline();
+            tl.to("#loader div", { opacity: 0, duration: 0.5, delay: 0.5 })
+              .to("#loader", { yPercent: -100, duration: 1, ease: "power4.inOut" })
+              .from(".page-element", { y: 30, opacity: 0, duration: 0.8, stagger: 0.1, ease: "power2.out" }, "-=0.5");
+        });
+
+        // Navbar Scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('shadow-md');
+                nav.querySelector('.glass').classList.add('bg-white/90');
+                nav.querySelector('.glass').classList.remove('bg-white/70');
+            } else {
+                nav.classList.remove('shadow-md');
+                nav.querySelector('.glass').classList.remove('bg-white/90');
+                nav.querySelector('.glass').classList.add('bg-white/70');
+            }
+        });
+
+        // Leadership Cards
+        gsap.fromTo(".leader-card", 
+            { y: 50, opacity: 0 },
+            {
+                y: 0, opacity: 1, duration: 1, stagger: 0.2, ease: "power3.out",
+                scrollTrigger: { trigger: "#leadership", start: "top 75%" }
+            }
+        );
+
+        // Faculty Cards Grid
+        gsap.fromTo(".faculty-card", 
+            { y: 30, opacity: 0 },
+            {
+                y: 0, opacity: 1, duration: 0.8, stagger: 0.1, ease: "back.out(1.7)",
+                scrollTrigger: { trigger: "#faculty", start: "top 75%" }
+            }
+        );
+
+        // Custom Cursor
+        const cursorDot = document.querySelector('.cursor-dot');
+        const cursorOutline = document.querySelector('.cursor-outline');
+
+        if (matchMedia('(pointer:fine)').matches) {
+            window.addEventListener('mousemove', (e) => {
+                cursorDot.style.left = `${e.clientX}px`;
+                cursorDot.style.top = `${e.clientY}px`;
+                cursorOutline.animate({ left: `${e.clientX}px`, top: `${e.clientY}px` }, { duration: 500, fill: "forwards" });
+            });
+
+            document.querySelectorAll('.hover-trigger, a, button').forEach(trigger => {
+                trigger.addEventListener('mouseenter', () => {
+                    cursorOutline.style.width = '60px';
+                    cursorOutline.style.height = '60px';
+                    cursorOutline.style.backgroundColor = 'rgba(16, 185, 129, 0.1)';
+                    cursorDot.style.transform = 'translate(-50%, -50%) scale(1.5)';
+                });
+                trigger.addEventListener('mouseleave', () => {
+                    cursorOutline.style.width = '40px';
+                    cursorOutline.style.height = '40px';
+                    cursorOutline.style.backgroundColor = 'transparent';
+                    cursorDot.style.transform = 'translate(-50%, -50%) scale(1)';
+                });
+            });
+        } else {
+            cursorDot.style.display = 'none';
+            cursorOutline.style.display = 'none';
+        }
+
+        // Marquee
+        const style = document.createElement('style');
+        style.innerHTML = `
+            @keyframes marquee {
+                0% { transform: translateX(0); }
+                100% { transform: translateX(-50%); }
+            }
+            .animate-marquee {
+                animation: marquee 20s linear infinite;
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>

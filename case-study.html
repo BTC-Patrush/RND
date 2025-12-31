@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Case Study: Yarsagumba | NIBARC</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        // "Greenery" Theme Palette
+                        science: {
+                            900: '#022c22', // Deep Forest Green
+                            800: '#064e3b', // Dark Emerald
+                            700: '#047857',
+                            600: '#059669',
+                            500: '#10b981', // Primary Emerald
+                            400: '#34d399',
+                        },
+                        bio: {
+                            600: '#65a30d',
+                            500: '#84cc16', // Fresh Lime
+                            400: '#a3e635',
+                            50: '#f7fee7', // Very light lime
+                        }
+                    },
+                    backgroundImage: {
+                        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS -->
+    <style>
+        body {
+            background-color: #f0fdf4;
+            overflow-x: hidden;
+            cursor: none;
+        }
+
+        /* Custom Cursor */
+        .cursor-dot,
+        .cursor-outline {
+            position: fixed;
+            top: 0;
+            left: 0;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            z-index: 9999;
+            pointer-events: none;
+        }
+
+        .cursor-dot {
+            width: 8px;
+            height: 8px;
+            background-color: #10b981;
+        }
+
+        .cursor-outline {
+            width: 40px;
+            height: 40px;
+            border: 1px solid rgba(16, 185, 129, 0.5);
+            transition: width 0.2s, height 0.2s, background-color 0.2s;
+        }
+
+        /* Hide Cursor on Touch Devices */
+        @media (hover: none) and (pointer: coarse) {
+            .cursor-dot, .cursor-outline {
+                display: none;
+            }
+            body {
+                cursor: auto;
+            }
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #022c22;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #064e3b;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #10b981;
+        }
+
+        /* Glassmorphism */
+        .glass {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(16, 185, 129, 0.1);
+        }
+        
+        /* Preloader */
+        #loader {
+            position: fixed;
+            inset: 0;
+            background: #022c22;
+            z-index: 10000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Simple Bar Chart CSS */
+        .bar-container {
+            height: 200px;
+            display: flex;
+            align-items: flex-end;
+            gap: 1rem;
+        }
+        .bar {
+            width: 40px;
+            background: linear-gradient(to top, #10b981, #84cc16);
+            border-radius: 4px 4px 0 0;
+            transition: height 1.5s cubic-bezier(0.22, 1, 0.36, 1);
+            position: relative;
+        }
+        .bar:hover::after {
+            content: attr(data-value);
+            position: absolute;
+            top: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 12px;
+            font-weight: bold;
+            color: #064e3b;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased">
+
+    <!-- Custom Cursor -->
+    <div class="cursor-dot hidden md:block"></div>
+    <div class="cursor-outline hidden md:block"></div>
+
+    <!-- Preloader -->
+    <div id="loader">
+        <div class="text-white font-display text-4xl font-bold tracking-widest animate-pulse flex items-center gap-2">
+            <svg class="w-10 h-10 text-bio-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path></svg>
+            CASE STUDY
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 transition-all duration-300 top-0" id="navbar">
+        <div class="glass w-full">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between items-center h-20">
+                    <!-- Logo -->
+                    <a href="index.html" class="flex-shrink-0 flex items-center gap-2 cursor-pointer hover-trigger">
+                        <div class="w-8 h-8 rounded bg-gradient-to-br from-science-600 to-bio-500 flex items-center justify-center text-white font-bold shadow-lg shadow-science-500/30">N</div>
+                        <span class="font-display font-bold text-xl tracking-tight text-science-900">NIBARC<span class="text-bio-500">.</span></span>
+                    </a>
+
+                    <!-- Desktop Menu (Hidden on mobile/tablet, Visible on LG screens) -->
+                    <div class="hidden lg:flex space-x-6 items-center">
+                        <a href="index.html" class="text-sm font-medium text-slate-600 hover:text-science-600 transition-colors hover-trigger">Home</a>
+                        <a href="about.html" class="text-sm font-medium text-slate-600 hover:text-science-600 transition-colors hover-trigger">About</a>
+                        <a href="case-study.html" class="text-sm font-medium text-science-700 hover:text-science-600 transition-colors hover-trigger">Case Study</a>
+                        <a href="methodology.html" class="text-sm font-medium text-slate-600 hover:text-science-600 transition-colors hover-trigger">Methodology</a>
+                        <a href="mission.html" class="text-sm font-medium text-slate-600 hover:text-science-600 transition-colors hover-trigger">Mission</a>
+                        <a href="projects.html" class="text-sm font-medium text-slate-600 hover:text-science-600 transition-colors hover-trigger">Projects</a>
+                        <a href="research.html" class="text-sm font-medium text-slate-600 hover:text-science-600 transition-colors hover-trigger">Research</a>
+                        <a href="team.html" class="text-sm font-medium text-slate-600 hover:text-science-600 transition-colors hover-trigger">Team</a>
+                        <a href="contact.html" class="px-5 py-2.5 rounded-full bg-science-900 text-white text-sm font-medium hover:bg-science-800 transition-all duration-300 shadow-lg hover:shadow-science-500/25 hover-trigger">Contact</a>
+                    </div>
+
+                    <!-- Mobile menu button (Visible on mobile/tablet) -->
+                    <div class="lg:hidden flex items-center">
+                        <button id="mobile-menu-btn" class="text-slate-600 hover:text-science-900 focus:outline-none p-2">
+                            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Mobile Menu Dropdown -->
+            <div id="mobile-menu" class="hidden lg:hidden bg-white/95 backdrop-blur-lg border-t border-slate-100 absolute top-20 left-0 w-full shadow-lg h-screen overflow-y-auto">
+                <div class="px-6 pt-8 pb-32 space-y-6 flex flex-col items-center">
+                    <a href="index.html" class="mobile-link block text-xl font-medium text-slate-700 hover:text-science-600">Home</a>
+                    <a href="about.html" class="mobile-link block text-xl font-medium text-slate-700 hover:text-science-600">About</a>
+                    <a href="case-study.html" class="mobile-link block text-xl font-medium text-science-700 hover:text-science-600">Case Study</a>
+                    <a href="methodology.html" class="mobile-link block text-xl font-medium text-slate-700 hover:text-science-600">Methodology</a>
+                    <a href="mission.html" class="mobile-link block text-xl font-medium text-slate-700 hover:text-science-600">Mission</a>
+                    <a href="projects.html" class="mobile-link block text-xl font-medium text-slate-700 hover:text-science-600">Projects</a>
+                    <a href="research.html" class="mobile-link block text-xl font-medium text-slate-700 hover:text-science-600">Research</a>
+                    <a href="team.html" class="mobile-link block text-xl font-medium text-slate-700 hover:text-science-600">Team</a>
+                    <a href="contact.html" class="mobile-link block w-full max-w-xs px-6 py-4 text-center rounded-full bg-science-900 text-white text-xl font-medium hover:bg-science-800 shadow-xl mt-4">Contact Us</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative h-[80vh] flex items-end pb-20 overflow-hidden bg-science-900">
+        <!-- Abstract Background -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1628102491629-778571d893a3?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80" alt="Cordyceps" class="w-full h-full object-cover opacity-40 parallax-img">
+            <div class="absolute inset-0 bg-gradient-to-t from-science-900 via-science-900/50 to-transparent"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-4xl">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-bio-500/30 bg-bio-500/10 backdrop-blur-sm text-bio-400 text-xs font-semibold tracking-wider uppercase mb-6 page-element">
+                    <span class="w-2 h-2 rounded-full bg-bio-500 animate-pulse"></span> Research Spotlight
+                </div>
+                <h1 class="text-5xl md:text-7xl font-display font-bold text-white mb-6 leading-tight page-element">
+                    Decoding <span class="text-transparent bg-clip-text bg-gradient-to-r from-bio-400 to-green-300">Yarsagumba</span>: <br>The Himalayan Gold
+                </h1>
+                <p class="text-xl text-slate-300 font-light page-element leading-relaxed max-w-2xl">
+                    Investigating the cytotoxic and immunomodulatory properties of *Ophiocordyceps sinensis* harvested from the Dolpa region.
+                </p>
+                
+                <div class="mt-10 flex gap-12 border-t border-white/10 pt-8 page-element">
+                    <div>
+                        <span class="block text-slate-400 text-xs uppercase tracking-widest mb-1">Duration</span>
+                        <span class="text-white font-bold text-xl">24 Months</span>
+                    </div>
+                    <div>
+                        <span class="block text-slate-400 text-xs uppercase tracking-widest mb-1">Principal Investigator</span>
+                        <span class="text-white font-bold text-xl">Dr. Rajesh KC</span>
+                    </div>
+                    <div>
+                        <span class="block text-slate-400 text-xs uppercase tracking-widest mb-1">Funding</span>
+                        <span class="text-white font-bold text-xl">NAST Grant #402</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Overview / Challenge -->
+    <section id="overview" class="py-24 bg-white relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row gap-16">
+                <div class="md:w-1/3">
+                    <h2 class="text-science-600 font-semibold tracking-wide uppercase text-sm mb-4">The Challenge</h2>
+                    <h3 class="text-3xl font-display font-bold text-science-900 leading-tight">Bridging Tradition & Molecular Science</h3>
+                </div>
+                <div class="md:w-2/3 space-y-6 text-lg text-slate-600">
+                    <p>
+                        *Ophiocordyceps sinensis*, locally known as Yarsagumba, has been a cornerstone of traditional Himalayan medicine for centuries, touted for its energy-boosting and aphrodisiac properties. However, its molecular mechanisms remain largely undefined in modern pharmacopeia.
+                    </p>
+                    <p>
+                        Furthermore, over-harvesting and climate change threaten its sustainability. Our research aimed to not only identify the bioactive compounds responsible for its therapeutic effects but also to establish a sustainable method for extraction that maximizes yield while minimizing ecological impact.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Methodology -->
+    <section id="methodology" class="py-24 bg-bio-50 relative overflow-hidden">
+        <div class="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16 section-header">
+                <h2 class="text-science-600 font-semibold tracking-wide uppercase text-sm mb-3">Our Process</h2>
+                <h3 class="text-4xl font-display font-bold text-science-900">Research Methodology</h3>
+            </div>
+
+            <div class="grid md:grid-cols-4 gap-6">
+                <!-- Step 1 -->
+                <div class="process-card bg-white p-8 rounded-2xl shadow-sm border border-slate-100 hover:shadow-lg transition-all duration-300 hover:-translate-y-2 group">
+                    <div class="text-6xl font-display font-bold text-slate-100 mb-4 group-hover:text-bio-100 transition-colors">01</div>
+                    <h4 class="text-xl font-bold text-science-900 mb-2">Collection</h4>
+                    <p class="text-slate-600 text-sm">Ethical harvesting of samples from 3,500m altitude in Dolpa during May-June.</p>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="process-card bg-white p-8 rounded-2xl shadow-sm border border-slate-100 hover:shadow-lg transition-all duration-300 hover:-translate-y-2 group">
+                    <div class="text-6xl font-display font-bold text-slate-100 mb-4 group-hover:text-bio-100 transition-colors">02</div>
+                    <h4 class="text-xl font-bold text-science-900 mb-2">Extraction</h4>
+                    <p class="text-slate-600 text-sm">Supercritical CO2 extraction to isolate non-polar active constituents without thermal degradation.</p>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="process-card bg-white p-8 rounded-2xl shadow-sm border border-slate-100 hover:shadow-lg transition-all duration-300 hover:-translate-y-2 group">
+                    <div class="text-6xl font-display font-bold text-slate-100 mb-4 group-hover:text-bio-100 transition-colors">03</div>
+                    <h4 class="text-xl font-bold text-science-900 mb-2">Fractionation</h4>
+                    <p class="text-slate-600 text-sm">Using HPLC to separate individual nucleosides, specifically Cordycepin and Adenosine.</p>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="process-card bg-white p-8 rounded-2xl shadow-sm border border-slate-100 hover:shadow-lg transition-all duration-300 hover:-translate-y-2 group">
+                    <div class="text-6xl font-display font-bold text-slate-100 mb-4 group-hover:text-bio-100 transition-colors">04</div>
+                    <h4 class="text-xl font-bold text-science-900 mb-2">Assay</h4>
+                    <p class="text-slate-600 text-sm">In-vitro cytotoxicity testing on MCF-7 (breast cancer) and HepG2 (liver cancer) cell lines.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Results & Data -->
+    <section id="results" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row gap-16 items-center">
+                <div class="lg:w-1/2">
+                    <h2 class="text-bio-600 font-semibold tracking-wide uppercase text-sm mb-4">Key Findings</h2>
+                    <h3 class="text-3xl font-display font-bold text-science-900 mb-6">Significant Bioactivity Observed</h3>
+                    <p class="text-slate-600 leading-relaxed mb-6">
+                        Our study revealed that the samples collected from Dolpa contained <strong>35% higher concentrations of Cordycepin</strong> compared to commercially available variants. 
+                    </p>
+                    <p class="text-slate-600 leading-relaxed mb-8">
+                        Most notably, the purified fraction demonstrated a dose-dependent inhibition of cancer cell growth, with an IC50 value suggesting high potency comparable to standard chemotherapy agents, but with significantly less toxicity to healthy cells.
+                    </p>
+                    
+                    <div class="p-6 bg-slate-50 rounded-xl border-l-4 border-bio-500">
+                        <p class="text-science-900 font-medium italic">"This research validates the traditional use of Yarsagumba and opens avenues for novel drug development based on Himalayan fungi."</p>
+                    </div>
+                </div>
+                
+                <div class="lg:w-1/2 w-full bg-slate-50 p-8 rounded-2xl border border-slate-100">
+                    <h4 class="text-lg font-bold text-science-900 mb-8 text-center">Cell Viability Reduction (%)</h4>
+                    <div class="bar-container justify-center" id="chart">
+                        <div class="flex flex-col items-center gap-2">
+                            <div class="bar w-12 bg-slate-300" style="height: 10%;" data-value="10%"></div>
+                            <span class="text-xs text-slate-500">Control</span>
+                        </div>
+                        <div class="flex flex-col items-center gap-2">
+                            <div class="bar w-12" style="height: 0px;" data-height="45%" data-value="45%"></div>
+                            <span class="text-xs text-slate-500">10 µg/mL</span>
+                        </div>
+                        <div class="flex flex-col items-center gap-2">
+                            <div class="bar w-12" style="height: 0px;" data-height="68%" data-value="68%"></div>
+                            <span class="text-xs text-slate-500">50 µg/mL</span>
+                        </div>
+                        <div class="flex flex-col items-center gap-2">
+                            <div class="bar w-12" style="height: 0px;" data-height="92%" data-value="92%"></div>
+                            <span class="text-xs text-slate-500">100 µg/mL</span>
+                        </div>
+                    </div>
+                    <p class="text-center text-xs text-slate-400 mt-6">Fig 1: Dosage-dependent reduction in MCF-7 cell viability over 24h.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Impact & Conclusion -->
+    <section class="py-24 bg-science-900 relative">
+        <div class="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-10"></div>
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+            <h2 class="text-3xl md:text-4xl font-display font-bold text-white mb-8">Future Implications</h2>
+            <p class="text-slate-300 text-lg leading-relaxed mb-12">
+                The identification of these specific nucleoside analogs provides a blueprint for synthesizing nature-identical compounds in the lab. This could potentially reduce the pressure on wild harvesting of Yarsagumba, preserving the delicate alpine ecosystem while making the therapeutic benefits accessible to a wider population.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <button class="px-8 py-4 bg-bio-500 hover:bg-bio-400 text-science-900 font-bold rounded-full transition-colors hover-trigger">
+                    Download Full Paper
+                </button>
+                <button class="px-8 py-4 border border-slate-600 text-white font-bold rounded-full hover:bg-white/5 transition-colors hover-trigger">
+                    Contact Lead Researcher
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-100 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center">
+            <div class="mb-4 md:mb-0">
+                <span class="font-display font-bold text-xl tracking-tight text-science-900">NIBARC<span class="text-bio-500">.</span></span>
+                <p class="text-slate-500 text-sm mt-1">© 2025 National Institute of Biomedical & Applied Research</p>
+            </div>
+            <div class="flex space-x-6">
+                <a href="#" class="text-slate-400 hover:text-science-500 transition-colors hover-trigger">Privacy Policy</a>
+                <a href="#" class="text-slate-400 hover:text-science-500 transition-colors hover-trigger">Terms of Service</a>
+                <a href="#" class="text-slate-400 hover:text-science-500 transition-colors hover-trigger">Twitter</a>
+                <a href="#" class="text-slate-400 hover:text-science-500 transition-colors hover-trigger">Facebook</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+        let isMenuOpen = false;
+
+        if (mobileMenuBtn && mobileMenu) {
+            mobileMenuBtn.addEventListener('click', () => {
+                isMenuOpen = !isMenuOpen;
+                
+                if (isMenuOpen) {
+                    // Open Menu
+                    mobileMenu.classList.remove('hidden');
+                    document.body.style.overflow = 'hidden'; // Lock scroll
+                    
+                    // Reset positions for animation
+                    gsap.set(mobileMenu, { opacity: 0, y: -20 });
+                    gsap.set(mobileLinks, { opacity: 0, y: -10 });
+
+                    // Animate In
+                    gsap.to(mobileMenu, { 
+                        opacity: 1, 
+                        y: 0, 
+                        duration: 0.4, 
+                        ease: "power3.out" 
+                    });
+                    
+                    gsap.to(mobileLinks, { 
+                        opacity: 1, 
+                        y: 0, 
+                        duration: 0.4, 
+                        stagger: 0.05, 
+                        delay: 0.1, 
+                        ease: "power2.out" 
+                    });
+                } else {
+                    // Close Menu with Animation
+                    closeMobileMenu();
+                }
+            });
+
+            // Close menu when a link is clicked
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    isMenuOpen = false;
+                    closeMobileMenu();
+                });
+            });
+        }
+
+        function closeMobileMenu() {
+            // Animate Out
+            gsap.to(mobileMenu, { 
+                opacity: 0, 
+                y: -20, 
+                duration: 0.3, 
+                ease: "power3.in",
+                onComplete: () => {
+                    mobileMenu.classList.add('hidden');
+                    document.body.style.overflow = ''; // Unlock scroll
+                }
+            });
+        }
+
+        // Preloader
+        window.addEventListener('load', () => {
+            const tl = gsap.timeline();
+            tl.to("#loader div", { opacity: 0, duration: 0.5, delay: 0.5 })
+              .to("#loader", { yPercent: -100, duration: 1, ease: "power4.inOut" })
+              .from(".page-element", { y: 30, opacity: 0, duration: 0.8, stagger: 0.1, ease: "power2.out" }, "-=0.5");
+        });
+
+        // Navbar Scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('shadow-md');
+                nav.querySelector('.glass').classList.add('bg-white/90');
+                nav.querySelector('.glass').classList.remove('bg-white/70');
+            } else {
+                nav.classList.remove('shadow-md');
+                nav.querySelector('.glass').classList.remove('bg-white/90');
+                nav.querySelector('.glass').classList.add('bg-white/70');
+            }
+        });
+
+        // Parallax Hero
+        gsap.to(".parallax-img", {
+            scrollTrigger: {
+                trigger: "body",
+                start: "top top",
+                end: "bottom top",
+                scrub: true
+            },
+            yPercent: 30,
+            ease: "none"
+        });
+
+        // Process Cards
+        gsap.fromTo(".process-card", 
+            { y: 50, opacity: 0 },
+            {
+                y: 0, opacity: 1, duration: 0.8, stagger: 0.2, ease: "power2.out",
+                scrollTrigger: { trigger: "#methodology", start: "top 75%" }
+            }
+        );
+
+        // Chart Animation
+        const bars = document.querySelectorAll('.bar[data-height]');
+        ScrollTrigger.create({
+            trigger: "#chart",
+            start: "top 80%",
+            onEnter: () => {
+                bars.forEach(bar => {
+                    const height = bar.getAttribute('data-height');
+                    bar.style.height = height;
+                });
+            }
+        });
+
+        // Custom Cursor
+        const cursorDot = document.querySelector('.cursor-dot');
+        const cursorOutline = document.querySelector('.cursor-outline');
+
+        if (matchMedia('(pointer:fine)').matches) {
+            window.addEventListener('mousemove', (e) => {
+                cursorDot.style.left = `${e.clientX}px`;
+                cursorDot.style.top = `${e.clientY}px`;
+                cursorOutline.animate({ left: `${e.clientX}px`, top: `${e.clientY}px` }, { duration: 500, fill: "forwards" });
+            });
+
+            document.querySelectorAll('.hover-trigger, a, button').forEach(trigger => {
+                trigger.addEventListener('mouseenter', () => {
+                    cursorOutline.style.width = '60px';
+                    cursorOutline.style.height = '60px';
+                    cursorOutline.style.backgroundColor = 'rgba(16, 185, 129, 0.1)';
+                    cursorDot.style.transform = 'translate(-50%, -50%) scale(1.5)';
+                });
+                trigger.addEventListener('mouseleave', () => {
+                    cursorOutline.style.width = '40px';
+                    cursorOutline.style.height = '40px';
+                    cursorOutline.style.backgroundColor = 'transparent';
+                    cursorDot.style.transform = 'translate(-50%, -50%) scale(1)';
+                });
+            });
+        } else {
+            cursorDot.style.display = 'none';
+            cursorOutline.style.display = 'none';
+        }
+    </script>
+</body>
+</html>
